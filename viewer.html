@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قارئ الملفات المحمي | Dr. Abdelrahman Baiomy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="protected-viewer">
+  <!-- شريط أدوات القارئ -->
+  <header class="viewer-toolbar">
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <a href="library.html" class="btn btn-secondary btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+        <span>رجوع للمكتبة</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="brand-logo" style="width: 34px; height: 34px; border-radius: 9px;">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width: 18px; height: 18px;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <strong id="pdfTitle" style="display: block; font-size: 0.96rem; line-height: 1.25; color: var(--text);">
+            جاري تحميل الملف...
+          </strong>
+          <span style="font-size: 0.74rem; font-weight: 700; color: var(--primary);">
+            مكتبة <span class="en-font">Dr. Abdelrahman Baiomy</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span class="badge" style="display: inline-flex;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>عرض محمي</span>
+      </span>
+
+      <div class="zoom-group" aria-label="التحكم في التكبير والتصغير">
+        <button id="zoomOutBtn" class="btn btn-sm" title="تصغير" aria-label="تصغير">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+          </svg>
+        </button>
+        <span id="zoomLabel" class="en-font" style="min-width: 52px; text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--text);">
+          125%
+        </span>
+        <button id="zoomInBtn" class="btn btn-sm" title="تكبير" aria-label="تكبير">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- حالة التحميل -->
+  <main style="flex: 1;">
+    <div id="loadingBox" class="empty-state" style="max-width: 480px; margin: 48px auto; box-shadow: var(--shadow-sm);">
+      <div class="spinner"></div>
+      <p style="font-weight: 700; color: var(--text);">جاري التحقق من الجهاز وتحميل الملف...</p>
+      <p style="font-size: 0.84rem; margin-top: 4px;">يرجى الانتظار لحظات حتى يتم تجهيز الصفحات المحمية.</p>
+    </div>
+
+    <!-- حاوية صفحات الـ Canvas -->
+    <div id="canvasContainer" class="canvas-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    جميع الحقوق محفوظة &copy; <strong class="en-font">Dr. Abdelrahman Baiomy</strong> — يُمنع نسخ أو تداول هذا المحتوى
+  </footer>
+
+  <!-- شاشة التغبيش عند فقدان التركيز أو محاولة التصوير -->
+  <div class="privacy-overlay">
+    <div style="width: 64px; height: 64px; border-radius: 18px; background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+      </svg>
+    </div>
+    <div>تم إخفاء المحتوى مؤقتًا لحماية حقوق الملكية</div>
+    <p style="font-size: 0.9rem; font-weight: 500; color: var(--muted); max-width: 420px;">
+      اضغط داخل الصفحة للعودة إلى القراءة — <span class="en-font" style="color: var(--primary); font-weight: 700;">Dr. Abdelrahman Baiomy</span>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/viewer.js"></script>
+</body>
+</html>

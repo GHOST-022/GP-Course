@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المكتبة التعليمية | Dr. Abdelrahman Baiomy</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- الهيدر العلوي باللوجو واسم المنصة -->
+    <header class="navbar">
+      <a href="library.html" class="brand">
+        <div class="brand-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>المكتبة الأكاديمية الرقمية</h1>
+          <span class="owner-sub">
+            <span>بإشراف</span>
+            <span class="en-font">Dr. Abdelrahman Baiomy</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="user-pill">
+          <span id="userAvatar" class="user-avatar">ط</span>
+          <span id="studentName">جاري التحميل...</span>
+        </div>
+
+        <a
+          id="adminLink"
+          href="admin.html"
+          class="btn btn-secondary btn-sm"
+          style="display: none"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          <span>لوحة الإدارة</span>
+        </a>
+
+        <button id="openPassModalBtn" class="btn btn-secondary btn-sm">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+            />
+          </svg>
+          <span>كلمة المرور</span>
+        </button>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+            />
+          </svg>
+          <span>خروج</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- بانر ترحيبي -->
+      <section class="hero-banner">
+        <div>
+          <div class="hero-tag">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+              />
+            </svg>
+            <span>مكتبة</span>
+            <span class="en-font">Dr. Abdelrahman Baiomy</span>
+          </div>
+          <h2>مرحباً، <span id="welcomeName">بك</span></h2>
+          <p>تصفح جميع المحاضرات والملفات الدراسية المتاحة لك بسهولة وأمان.</p>
+        </div>
+
+        <div class="badge" style="padding: 8px 16px; font-size: 0.85rem">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          <span id="pdfCountBadge">0 ملفات متاحة</span>
+        </div>
+      </section>
+
+      <!-- شريط البحث والفلاتر -->
+      <section class="toolbar-bar">
+        <div class="search-box">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث بعنوان الملف أو الوصف..."
+          />
+        </div>
+
+        <div id="filterPills" class="filter-pills">
+          <button class="pill active" data-category="all">الكل</button>
+        </div>
+      </section>
+
+      <!-- حالة التحميل / عدم وجود ملفات -->
+      <div id="statusBox" class="empty-state">
+        <div class="spinner"></div>
+        <p id="statusMsg">جاري تحميل ملفات المكتبة...</p>
+      </div>
+
+      <!-- شبكة الملفات -->
+      <div id="pdfGrid" class="pdf-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+      جميع الحقوق محفوظة &copy;
+      <strong class="en-font">Dr. Abdelrahman Baiomy</strong> — المكتبة
+      الأكاديمية الرقمية
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", () => window.AuthHelper.logout());
+
+      let allPdfs = [];
+      let activeCategory = "all";
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderPdfs() {
+        const grid = document.getElementById("pdfGrid");
+        const statusBox = document.getElementById("statusBox");
+        const statusMsg = document.getElementById("statusMsg");
+        const query = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+
+        const filtered = allPdfs.filter((pdf) => {
+          const cat = pdf.category || "عام";
+          const matchCategory =
+            activeCategory === "all" || cat === activeCategory;
+          const matchSearch =
+            !query ||
+            (pdf.title || "").toLowerCase().includes(query) ||
+            (pdf.description || "").toLowerCase().includes(query) ||
+            cat.toLowerCase().includes(query);
+          return matchCategory && matchSearch;
+        });
+
+        grid.innerHTML = "";
+
+        if (filtered.length === 0) {
+          statusBox.style.display = "block";
+          statusBox.innerHTML = `<p style="font-weight: 700;">لا توجد ملفات مطابقة لبحثك حاليًا.</p>`;
+          return;
+        }
+
+        statusBox.style.display = "none";
+
+        filtered.forEach((pdf) => {
+          const card = document.createElement("article");
+          card.className = "card pdf-card";
+          card.innerHTML = `
+          <div>
+            <div class="pdf-card-top">
+              <div class="pdf-icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="badge">${escapeHtml(pdf.category || "عام")}</span>
+            </div>
+            <h3>${escapeHtml(pdf.title)}</h3>
+            <p>${escapeHtml(pdf.description || "ملف دراسي محمي متاح للقراءة المباشرة داخل المنصة.")}</p>
+          </div>
+          <a href="viewer.html?id=${encodeURIComponent(pdf.id)}" class="btn btn-primary btn-block">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>قراءة الملف</span>
+          </a>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function buildCategoryPills(pdfs) {
+        const container = document.getElementById("filterPills");
+        const categories = [...new Set(pdfs.map((p) => p.category || "عام"))];
+
+        container.innerHTML = `<button class="pill active" data-category="all">الكل (${pdfs.length})</button>`;
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.className = "pill";
+          btn.dataset.category = cat;
+          btn.textContent = cat;
+          container.appendChild(btn);
+        });
+
+        container.querySelectorAll(".pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            container
+              .querySelectorAll(".pill")
+              .forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            activeCategory = pill.dataset.category;
+            renderPdfs();
+          });
+        });
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", renderPdfs);
+
+      (async () => {
+        const auth = await window.AuthHelper.requireAuth();
+        if (!auth) return;
+
+        const fullName = auth.profile.full_name || "طالب";
+        document.getElementById("studentName").textContent = fullName;
+        document.getElementById("welcomeName").textContent = fullName;
+        document.getElementById("userAvatar").textContent = fullName
+          .trim()
+          .charAt(0);
+
+        if (auth.profile.role === "admin") {
+          document.getElementById("adminLink").style.display = "inline-flex";
+        }
+
+        const { data: pdfs, error } = await window.sb
+          .from("pdfs")
+          .select("id, title, description, category")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false });
+
+        const statusBox = document.getElementById("statusBox");
+
+        if (error) {
+          statusBox.innerHTML = `<p style="color: var(--danger); font-weight: 700;">حدث خطأ أثناء تحميل الملفات.</p>`;
+          return;
+        }
+
+        allPdfs = pdfs || [];
+        document.getElementById("pdfCountBadge").textContent =
+          `${allPdfs.length} ملف متاح`;
+
+        if (allPdfs.length === 0) {
+          statusBox.innerHTML = `<p style="font-weight: 700;">لا توجد ملفات متاحة في المكتبة حاليًا.</p>`;
+          return;
+        }
+
+        buildCategoryPills(allPdfs);
+        renderPdfs();
+      })();
+    </script>
+    <!-- نافذة تغيير كلمة المرور -->
+    <div
+      id="passModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="passModalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="passModalTitle">تغيير كلمة المرور</h3>
+          <button
+            type="button"
+            id="closePassModalBtn"
+            class="modal-close"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="passAlert" class="alert"></div>
+
+        <form id="changePassForm">
+          <div class="form-group">
+            <label for="currentPassword">كلمة المرور الحالية</label>
+            <input
+              type="password"
+              id="currentPassword"
+              required
+              autocomplete="current-password"
+              placeholder="أدخل كلمة المرور الحالية"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="newPassword"
+              >كلمة المرور الجديدة (6 أحرف على الأقل)</label
+            >
+            <input
+              type="password"
+              id="newPassword"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="أدخل كلمة المرور الجديدة"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">تأكيد كلمة المرور الجديدة</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="أعد كتابة كلمة المرور الجديدة"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="savePassBtn"
+            class="btn btn-primary btn-block"
+          >
+            حفظ كلمة المرور الجديدة
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const passModal = document.getElementById("passModal");
+      const passAlert = document.getElementById("passAlert");
+      const changePassForm = document.getElementById("changePassForm");
+      const savePassBtn = document.getElementById("savePassBtn");
+
+      function showPassAlert(msg, type = "error") {
+        passAlert.className = `alert ${type}`;
+        passAlert.textContent = msg;
+      }
+
+      function closePassModal() {
+        passModal.classList.remove("open");
+        changePassForm.reset();
+        passAlert.className = "alert";
+      }
+
+      document
+        .getElementById("openPassModalBtn")
+        .addEventListener("click", () => {
+          passModal.classList.add("open");
+        });
+
+      document
+        .getElementById("closePassModalBtn")
+        .addEventListener("click", closePassModal);
+
+      passModal.addEventListener("click", (e) => {
+        if (e.target === passModal) closePassModal();
+      });
+
+      changePassForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        passAlert.className = "alert";
+
+        const currentPassword =
+          document.getElementById("currentPassword").value;
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        if (newPassword.length < 6) {
+          showPassAlert("كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.");
+          return;
+        }
+
+        if (newPassword !== confirmPassword) {
+          showPassAlert("كلمة المرور الجديدة وتأكيدها غير متطابقين.");
+          return;
+        }
+
+        if (currentPassword === newPassword) {
+          showPassAlert("كلمة المرور الجديدة يجب أن تختلف عن الحالية.");
+          return;
+        }
+
+        savePassBtn.disabled = true;
+        savePassBtn.textContent = "جاري التحديث...";
+
+        try {
+          const {
+            data: { session },
+          } = await window.sb.auth.getSession();
+          if (!session?.user?.email) {
+            throw new Error("انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى.");
+          }
+
+          const { error: verifyErr } = await window.sb.auth.signInWithPassword({
+            email: session.user.email,
+            password: currentPassword,
+          });
+
+          if (verifyErr) {
+            throw new Error("كلمة المرور الحالية غير صحيحة.");
+          }
+
+          const { error: updateErr } = await window.sb.auth.updateUser({
+            password: newPassword,
+          });
+
+          if (updateErr) {
+            throw new Error("تعذر تحديث كلمة المرور: " + updateErr.message);
+          }
+
+          showPassAlert("تم تغيير كلمة المرور بنجاح.", "success");
+          changePassForm.reset();
+          setTimeout(closePassModal, 1800);
+        } catch (err) {
+          showPassAlert(err.message, "error");
+        } finally {
+          savePassBtn.disabled = false;
+          savePassBtn.textContent = "حفظ كلمة المرور الجديدة";
+        }
+      });
+    </script>
+  </body>
+</html>
