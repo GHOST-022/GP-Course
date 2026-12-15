@@ -1,0 +1,21 @@
+{
+  "name": "المكتبة الأكاديمية | Dr. Abdelrahman Baiomy",
+  "short_name": "مكتبة د. بيومي",
+  "description": "المكتبة الأكاديمية الرقمية المحمية للطلاب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./library.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم الإدارة | Dr. Abdelrahman Baiomy</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="مكتبة د. بيومي" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="admin.html" class="brand">
+        <div class="brand-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>لوحة تحكم الإدارة</h1>
+          <span class="owner-sub">
+            <span>المكتبة الأكاديمية —</span>
+            <span class="en-font">Dr. Abdelrahman Baiomy</span>
+          </span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="library.html" class="btn btn-secondary btn-sm">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+          <span>عرض المكتبة</span>
+        </a>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+            />
+          </svg>
+          <span>خروج</span>
+        </button>
+      </div>
+    </header>
+    <main
+      class="container"
+      style="display: flex; flex-direction: column; gap: 26px"
+    >
+      <div id="globalAlert" class="alert" style="margin-bottom: 0"></div>
+      <section class="stats-grid">
+        <div class="card stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: var(--primary-soft);
+              color: var(--primary);
+              border: 1px solid var(--primary-border);
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div id="statTotalStudents" class="stat-value en-font">0</div>
+            <div class="stat-label">إجمالي الطلاب</div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: var(--success-bg);
+              color: var(--success);
+              border: 1px solid var(--success-border);
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div id="statActiveStudents" class="stat-value en-font">0</div>
+            <div class="stat-label">الاشتراكات السارية</div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: var(--danger-bg);
+              color: var(--danger);
+              border: 1px solid var(--danger-border);
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div id="statLockedDevices" class="stat-value en-font">0</div>
+            <div class="stat-label">أجهزة مربوطة</div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div
+            class="stat-icon"
+            style="
+              background: var(--gold-soft);
+              color: var(--gold);
+              border: 1px solid var(--gold-border);
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <div id="statTotalPdfs" class="stat-value en-font">0</div>
+            <div class="stat-label">ملفات المكتبة</div>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="var(--primary)"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+              />
+            </svg>
+            <span>إدارة الكورسات / مجموعات الطلبة (مثل: GIT, Resp)</span>
+          </h2>
+        </div>
+        <form
+          id="addCourseForm"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            align-items: end;
+            margin-bottom: 18px;
+          "
+        >
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="courseName">اسم الكورس</label>
+            <input
+              type="text"
+              id="courseName"
+              required
+              placeholder="مثال: GIT أو Resp أو Cardio"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="courseDesc">وصف مختصر (اختياري)</label>
+            <input
+              type="text"
+              id="courseDesc"
+              placeholder="مثال: كورس الباطنة - الدفعة الثالثة"
+            />
+          </div>
+          <button
+            type="submit"
+            id="addCourseBtn"
+            class="btn btn-primary"
+            style="height: 46px"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            <span>إضافة كورس</span>
+          </button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الكورس</th>
+                <th>الوصف</th>
+                <th>الطلاب المشتركون</th>
+                <th>الملفات المخصصة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTableBody">
+              <tr>
+                <td
+                  colspan="5"
+                  style="color: var(--muted); text-align: center; padding: 24px"
+                >
+                  جاري تحميل الكورسات...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="var(--primary)"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+              />
+            </svg>
+            <span>إضافة طالب جديد</span>
+          </h2>
+        </div>
+        <form
+          id="addStudentForm"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 14px;
+            align-items: end;
+          "
+        >
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="stuFullName">الاسم الكامل (للعلامة المائية)</label>
+            <input
+              type="text"
+              id="stuFullName"
+              required
+              placeholder="مثال: أحمد محمد علي"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="stuUsername">اسم المستخدم (إنجليزي بدون مسافات)</label>
+            <input
+              type="text"
+              id="stuUsername"
+              required
+              placeholder="مثال: ahmed2026"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="stuPassword">كلمة المرور (6 أحرف+)</label>
+            <input
+              type="text"
+              id="stuPassword"
+              required
+              minlength="6"
+              placeholder="123456"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="stuDays">مدة الاشتراك بالأيام</label>
+            <input
+              type="number"
+              id="stuDays"
+              min="1"
+              placeholder="فارغ = مفتوح"
+            />
+          </div>
+          <div class="form-group" style="margin-bottom: 0">
+            <label for="stuInitialAccess">الكورس / الصلاحية الأولية</label>
+            <select id="stuInitialAccess">
+              <option value="none">بدون ملفات (تخصيص لاحقاً)</option>
+              <option value="all_categories">
+                كل التصنيفات الحالية (تلقائي)
+              </option>
+              <option value="all_pdfs">كل الملفات الحالية فقط</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            id="addStudentBtn"
+            class="btn btn-primary"
+            style="height: 46px"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            <span>إنشاء الحساب</span>
+          </button>
+        </form>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="var(--primary)"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <span>إدارة الطلاب والاشتراكات والكورسات</span>
+          </h2>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          >
+            <select
+              id="studentCourseFilter"
+              style="
+                width: auto;
+                min-width: 170px;
+                padding: 8px 12px;
+                font-size: 0.85rem;
+              "
+            >
+              <option value="all">كل الكورسات</option>
+              <option value="none">غير مشترك في كورس</option>
+            </select>
+            <div class="search-box" style="min-width: 210px; max-width: 260px">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="search"
+                id="studentSearchInput"
+                placeholder="بحث بالاسم أو Username..."
+                style="padding-top: 8px; padding-bottom: 8px"
+              />
+            </div>
+            <button id="refreshStudentsBtn" class="btn btn-secondary btn-sm">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+              <span>تحديث</span>
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>Username</th>
+                <th>الكورسات</th>
+                <th>الاشتراك</th>
+                <th>حالة الجهاز</th>
+                <th>الحساب</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td
+                  colspan="7"
+                  style="color: var(--muted); text-align: center; padding: 28px"
+                >
+                  جاري تحميل بيانات الطلاب...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="var(--primary)"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <span>إدارة ملفات المكتبة (PDF)</span>
+          </h2>
+        </div>
+        <form id="addPdfForm" style="margin-bottom: 22px">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 14px;
+              align-items: end;
+            "
+          >
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="pdfTitle">عنوان الملف</label>
+              <input
+                type="text"
+                id="pdfTitle"
+                required
+                placeholder="مثال: محاضرة 1 - المقدمة"
+              />
+            </div>
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="pdfCategory">التصنيف (للعرض في المكتبة)</label>
+              <input
+                type="text"
+                id="pdfCategory"
+                placeholder="مثال: محاضرات"
+                value="عام"
+                list="categorySuggestions"
+              />
+              <datalist id="categorySuggestions"></datalist>
+            </div>
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="pdfFileInput"
+                >اختر ملف PDF للرفع (حد أقصى 50MB)</label
+              >
+              <input
+                type="file"
+                id="pdfFileInput"
+                accept="application/pdf,.pdf"
+                required
+                style="padding: 8px 10px"
+              />
+            </div>
+            <div class="form-group" style="margin-bottom: 0">
+              <label for="pdfDesc">وصف مختصر (اختياري)</label>
+              <input type="text" id="pdfDesc" placeholder="ملخص سريع للمحتوى" />
+            </div>
+            <button
+              type="submit"
+              id="addPdfBtn"
+              class="btn btn-primary"
+              style="height: 46px"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span>حفظ الملف</span>
+            </button>
+          </div>
+          <div
+            id="newPdfCoursesSection"
+            style="margin-top: 14px; display: none"
+          >
+            <label
+              style="
+                font-size: 0.84rem;
+                color: var(--muted);
+                margin-bottom: 6px;
+              "
+              >ربط الملف فورياً بالكورسات (اختياري):</label
+            >
+            <div
+              id="newPdfCoursesList"
+              style="display: flex; flex-wrap: wrap; gap: 8px"
+            ></div>
+          </div>
+          <label
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 9px;
+              margin-top: 12px;
+              cursor: pointer;
+              font-size: 0.86rem;
+              color: var(--text-secondary);
+            "
+          >
+            <input
+              type="checkbox"
+              id="pdfGrantAllActive"
+              style="
+                width: 17px;
+                height: 17px;
+                accent-color: var(--primary);
+                cursor: pointer;
+              "
+            />
+            <span
+              >إتاحة هذا الملف تلقائياً لكل الطلاب النشطين حالياً (بغض النظر عن
+              الكورس)</span
+            >
+          </label>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العنوان</th>
+                <th>التصنيف</th>
+                <th>مسار الملف</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="pdfsTableBody">
+              <tr>
+                <td
+                  colspan="5"
+                  style="color: var(--muted); text-align: center; padding: 28px"
+                >
+                  جاري تحميل الملفات...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-header">
+          <h2>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="21"
+              height="21"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="var(--primary)"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              />
+            </svg>
+            <span>سجل المشاهدات والنشاط (آخر 150 عملية فتح)</span>
+          </h2>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          >
+            <div class="search-box" style="min-width: 220px; max-width: 280px">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="search"
+                id="logSearchInput"
+                placeholder="بحث بالطالب أو اسم الملف..."
+                style="padding-top: 8px; padding-bottom: 8px"
+              />
+            </div>
+            <button id="refreshLogsBtn" class="btn btn-secondary btn-sm">
+              <span>تحديث السجل</span>
+            </button>
+            <button
+              id="pruneOldLogsBtn"
+              class="btn btn-danger btn-sm"
+              title="حذف السجلات الأقدم من 30 يوماً لتوفير المساحة"
+            >
+              <span>تنظيف القديم</span>
+            </button>
+          </div>
+        </div>
+        <div
+          id="logsSummaryBar"
+          style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px"
+        >
+          <span class="badge"
+            >مشاهدات آخر 24 ساعة:
+            <strong id="logsCount24h" class="en-font">0</strong></span
+          >
+          <span class="badge badge-success"
+            >الأكثر مشاهدة: <strong id="logsTopPdf">—</strong></span
+          >
+          <span
+            id="logsAlertBadge"
+            class="badge badge-danger"
+            style="display: none"
+          ></span>
+        </div>
+        <div class="table-wrap" style="max-height: 420px; overflow-y: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>Username</th>
+                <th>الملف</th>
+                <th>التصنيف</th>
+                <th>وقت الفتح</th>
+              </tr>
+            </thead>
+            <tbody id="accessLogsTableBody">
+              <tr>
+                <td
+                  colspan="5"
+                  style="color: var(--muted); text-align: center; padding: 24px"
+                >
+                  جاري تحميل سجل النشاط...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div
+      id="coursePdfsModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        class="modal-card"
+        style="max-width: 580px; max-height: 90vh; overflow-y: auto"
+      >
+        <div class="modal-header">
+          <h3 id="coursePdfsModalTitle">ملفات الكورس</h3>
+          <button
+            type="button"
+            id="closeCoursePdfsModalBtn"
+            class="modal-close"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="coursePdfsModalAlert" class="alert"></div>
+        <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 14px">
+          أي ملف تختاره هنا سيظهر تلقائياً لجميع الطلاب المشتركين في هذا الكورس.
+        </p>
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+          "
+        >
+          <label style="margin-bottom: 0">اختر الملفات المسموحة للكورس:</label>
+          <div style="display: flex; gap: 6px">
+            <button
+              type="button"
+              id="selectAllCoursePdfsBtn"
+              class="btn btn-secondary btn-sm"
+              style="padding: 4px 10px; font-size: 0.78rem"
+            >
+              تحديد الكل
+            </button>
+            <button
+              type="button"
+              id="clearAllCoursePdfsBtn"
+              class="btn btn-secondary btn-sm"
+              style="padding: 4px 10px; font-size: 0.78rem"
+            >
+              إلغاء الكل
+            </button>
+          </div>
+        </div>
+        <div
+          id="coursePdfsList"
+          style="
+            max-height: 320px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          "
+        >
+        </div>
+        <button
+          type="button"
+          id="saveCoursePdfsBtn"
+          class="btn btn-primary btn-block"
+          style="margin-top: 16px"
+        >
+          حفظ ملفات الكورس
+        </button>
+      </div>
+    </div>
+    <div
+      id="accessModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        class="modal-card"
+        style="max-width: 620px; max-height: 90vh; overflow-y: auto"
+      >
+        <div class="modal-header">
+          <h3 id="accessModalTitle">إدارة الاشتراك والصلاحيات</h3>
+          <button
+            type="button"
+            id="closeAccessModalBtn"
+            class="modal-close"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="accessModalAlert" class="alert"></div>
+        <div class="form-group">
+          <label for="accessExpiryDate"
+            >تاريخ انتهاء الاشتراك (فارغ = اشتراك مفتوح)</label
+          >
+          <input type="date" id="accessExpiryDate" />
+          <div
+            style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px"
+          >
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm quick-days-btn"
+              data-days="30"
+            >
+              +30 يوم
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm quick-days-btn"
+              data-days="90"
+            >
+              +90 يوم
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm quick-days-btn"
+              data-days="365"
+            >
+              +سنة
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm quick-days-btn"
+              data-days="0"
+            >
+              اشتراك مفتوح
+            </button>
+          </div>
+        </div>
+        <div
+          class="form-group"
+          style="
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 6px;
+            "
+          >
+            <label style="margin-bottom: 0"
+              >الكورسات المشترك فيها (تفتح كل ملفات الكورس تلقائياً)</label
+            >
+            <div style="display: flex; gap: 6px">
+              <button
+                type="button"
+                id="selectAllCoursesBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                تحديد الكل
+              </button>
+              <button
+                type="button"
+                id="clearAllCoursesBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                إلغاء الكل
+              </button>
+            </div>
+          </div>
+          <div
+            id="accessCourseList"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              padding: 10px;
+              border: 1px solid var(--border);
+              border-radius: var(--radius-sm);
+              background: var(--bg);
+            "
+          >
+          </div>
+        </div>
+        <div
+          class="form-group"
+          style="
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 6px;
+            "
+          >
+            <label style="margin-bottom: 0"
+              >تصنيفات ملفات كاملة (اختياري)</label
+            >
+            <div style="display: flex; gap: 6px">
+              <button
+                type="button"
+                id="selectAllCatsBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                تحديد الكل
+              </button>
+              <button
+                type="button"
+                id="clearAllCatsBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                إلغاء الكل
+              </button>
+            </div>
+          </div>
+          <div
+            id="accessCategoryList"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              padding: 10px;
+              border: 1px solid var(--border);
+              border-radius: var(--radius-sm);
+              background: var(--bg);
+            "
+          >
+          </div>
+        </div>
+        <div
+          class="form-group"
+          style="
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+          "
+        >
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <label style="margin-bottom: 0"
+              >ملفات فردية إضافية (استثناءات)</label
+            >
+            <div style="display: flex; gap: 6px">
+              <button
+                type="button"
+                id="selectAllPdfsBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                تحديد الكل
+              </button>
+              <button
+                type="button"
+                id="clearAllPdfsBtn"
+                class="btn btn-secondary btn-sm"
+                style="padding: 4px 10px; font-size: 0.78rem"
+              >
+                إلغاء الكل
+              </button>
+            </div>
+          </div>
+          <div
+            id="accessPdfList"
+            style="
+              max-height: 220px;
+              overflow-y: auto;
+              border: 1px solid var(--border);
+              border-radius: var(--radius-sm);
+              padding: 10px;
+              background: var(--bg);
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+            "
+          >
+          </div>
+        </div>
+        <button
+          type="button"
+          id="saveAccessBtn"
+          class="btn btn-primary btn-block"
+          style="margin-top: 10px"
+        >
+          حفظ التغييرات
+        </button>
+      </div>
+    </div>
+    <div
+      id="resetPassModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-card" style="max-width: 420px">
+        <div class="modal-header">
+          <h3 id="resetPassModalTitle">تغيير كلمة المرور</h3>
+          <button
+            type="button"
+            id="closeResetPassModalBtn"
+            class="modal-close"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="resetPassAlert" class="alert"></div>
+        <form id="resetPassForm">
+          <div class="form-group">
+            <label for="adminNewPasswordInput"
+              >كلمة المرور الجديدة (6 أحرف على الأقل)</label
+            >
+            <input
+              type="text"
+              id="adminNewPasswordInput"
+              required
+              minlength="6"
+              placeholder="أدخل كلمة المرور الجديدة"
+            />
+          </div>
+          <button
+            type="submit"
+            id="confirmResetPassBtn"
+            class="btn btn-primary btn-block"
+          >
+            تحديث كلمة المرور
+          </button>
+        </form>
+      </div>
+    </div>
+    <footer class="site-footer">
+      جميع الحقوق محفوظة &copy;
+      <strong class="en-font">Dr. Abdelrahman Baiomy</strong> — لوحة إدارة
+      المكتبة الأكاديمية
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
